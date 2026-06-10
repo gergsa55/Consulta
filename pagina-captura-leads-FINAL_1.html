@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta Gratis — Germán Orellana | Agente de Seguros</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      width: 100%;
+      background: #1D9E75;
+      padding: 36px 24px 28px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      color: #E1F5EE;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero p {
+      color: #9FE1CB;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ── CARD ── */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 0 0 16px 16px;
+      padding: 28px 24px 24px;
+      margin-bottom: 24px;
+    }
+
+    /* ── BENEFICIOS ── */
+    .benefits { margin-bottom: 20px; }
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .benefit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #E1F5EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+    .benefit-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+    .benefit-text span {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+
+    /* ── DIVISOR ── */
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 18px 0;
+    }
+
+    /* ── FORMULARIO ── */
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #111827;
+      background: #fff;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: #1D9E75;
+    }
+    .form-input.error { border-color: #ef4444; }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-65%);
+      color: #9ca3af;
+      pointer-events: none;
+      font-size: 13px;
+    }
+
+    /* ── BOTÓN ── */
+    .btn-submit {
+      width: 100%;
+      background: #1D9E75;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: #178a65; }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; }
+
+    /* ── LOADER ── */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── ÉXITO ── */
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 16px 0 8px;
+    }
+    .success-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: #E1F5EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+    .success-panel h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+    .success-panel p {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+    .success-name { color: #1D9E75; font-weight: 600; }
+
+    /* ── ERROR MENSAJE ── */
+    .error-msg {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    /* ── PIE ── */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      padding: 4px 24px 32px;
+      line-height: 1.6;
+    }
+    .footer a { color: #1D9E75; text-decoration: none; }
+
+    /* ── GARANTÍA ── */
+    .guarantee {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .card { border-radius: 0; margin-bottom: 0; }
+      .hero h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      🛡️ Germán Orellana &nbsp;·&nbsp; Agente Licenciado CA
+    </div>
+    <h1>Protege a tu familia con un plan que sí puedes pagar</h1>
+    <p>Recibe una consulta gratuita y sin compromiso</p>
+  </div>
+
+  <!-- CARD PRINCIPAL -->
+  <div class="card">
+
+    <!-- BENEFICIOS -->
+    <div class="benefits">
+      <div class="benefit">
+        <div class="benefit-icon">💚</div>
+        <div class="benefit-text">
+          <strong>Seguro de gastos finales</strong>
+          <span>Desde $15/mes. Sin examen médico. Aprobación rápida.</span>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">📈</div>
+        <div class="benefit-text">
+          <strong>IUL — Ahorro para tu futuro</strong>
+          <span>Tu dinero crece protegido, sin perder en mercados bajos.</span>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">🗣️</div>
+        <div class="benefit-text">
+          <strong>Atención 100% en español</strong>
+          <span>Te explicamos todo con calma, sin letra chica.</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- FORMULARIO -->
+    <div id="form-panel">
+      <label class="form-label" for="nombre">Tu nombre completo</label>
+      <input class="form-input" type="text" id="nombre" placeholder="Ej: María González" autocomplete="name">
+
+      <label class="form-label" for="telefono">Tu teléfono (WhatsApp)</label>
+      <input class="form-input" type="tel" id="telefono" placeholder="(909) 555-0000" autocomplete="tel">
+
+      <label class="form-label" for="familia">¿Cuántas personas en tu familia?</label>
+      <div class="select-wrap">
+        <select class="form-select" id="familia">
+          <option value="">Selecciona una opción...</option>
+          <option value="Solo yo">Solo yo</option>
+          <option value="2 personas">2 personas</option>
+          <option value="3 a 4 personas">3 a 4 personas</option>
+          <option value="5 o más">5 o más personas</option>
+        </select>
+      </div>
+
+      <button class="btn-submit" id="btn-enviar" onclick="enviarFormulario()">
+        <span id="btn-texto">Quiero mi consulta gratis</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+
+      <div class="guarantee">
+        🔒 Tu información es privada y nunca será compartida.
+      </div>
+
+      <div class="error-msg" id="error-msg">
+        Hubo un problema al enviar. Por favor intenta de nuevo.
+      </div>
+    </div>
+
+    <!-- PANEL DE ÉXITO -->
+    <div class="success-panel" id="success-panel">
+      <div class="success-icon">✅</div>
+      <h2>¡Listo, <span class="success-name" id="success-name"></span>!</h2>
+      <p>Germán te escribirá por WhatsApp en las próximas horas para agendar tu consulta gratuita.<br><br>
+      Si tienes una pregunta urgente, escríbele directamente:<br>
+      <a href="https://wa.me/13239269723" style="color:#1D9E75;font-weight:600;">wa.me/13239269723</a></p>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- PIE -->
+  <div class="footer">
+    © 2025 Germán Orellana · Agente de Seguros Licenciado en California<br>
+    <a href="https://germanorellana.com">germanorellana.com</a> &nbsp;·&nbsp;
+    <a href="https://instagram.com/tuagenteseguro.1">@tuagenteseguro.1</a>
+  </div>
+
+  <script>
+    // ──────────────────────────────────────────────────
+    // PASO 1: Reemplaza esta URL con la de tu Apps Script
+    // (la obtienes al hacer Implementar > Nueva implementación)
+    // ──────────────────────────────────────────────────
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVVysXxIAxvvXacAt4HMMgx_G3mXTaQElbIKKFkY2QutPTId-CT__zGyKoPl_YpJ8wrA/exec";
+    // ──────────────────────────────────────────────────
+
+    async function enviarFormulario() {
+      const nombre   = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const familia  = document.getElementById('familia').value;
+
+      // Limpiar errores previos
+      ['nombre','telefono','familia'].forEach(id => {
+        document.getElementById(id).classList.remove('error');
+      });
+      document.getElementById('error-msg').style.display = 'none';
+
+      // Validación
+      let valido = true;
+      if (!nombre)   { document.getElementById('nombre').classList.add('error');   valido = false; }
+      if (!telefono) { document.getElementById('telefono').classList.add('error'); valido = false; }
+      if (!familia)  { document.getElementById('familia').classList.add('error');  valido = false; }
+      if (!valido) return;
+
+      // Estado de carga
+      const btn = document.getElementById('btn-enviar');
+      btn.disabled = true;
+      document.getElementById('btn-texto').style.display = 'none';
+      document.getElementById('spinner').style.display = 'block';
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, telefono, familia })
+        });
+
+        // Mostrar éxito
+        document.getElementById('form-panel').style.display = 'none';
+        document.getElementById('success-name').textContent = nombre.split(' ')[0];
+        document.getElementById('success-panel').style.display = 'block';
+
+      } catch (err) {
+        btn.disabled = false;
+        document.getElementById('btn-texto').style.display = 'inline';
+        document.getElementById('spinner').style.display = 'none';
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }
+
+    // Permitir envío con Enter
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') enviarFormulario();
+    });
+  </script>
+
+</body>
+</html>
